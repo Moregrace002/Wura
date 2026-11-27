@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04180e">
+<meta name="description" content="Know your money. A simple finance tracker for business owners.">
+<title>Wura Track: Know your money</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<section id="welcome" class="screen welcome">
+  <div class="tile glass">
+    <svg role="img" aria-label="Wura Track logo" width="84" height="84" viewBox="0 0 36 36" fill="none" stroke="#F2C94C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10 L11 28 L18 14 L25 28 L32 8"/><path d="M25.5 8 H32 V14.5"/></svg>
+  </div>
+  <h1>Wura Track</h1>
+  <p class="tagline">Know your money</p>
+  <p class="muted">Wura means gold.<br>See where yours goes.</p>
+  <div class="actions">
+    <button id="tryBtn" class="btn gold">Try it now</button>
+    <button id="loginBtn" class="btn glass">Log in</button>
+    <p class="muted small">No sign-up needed to explore.</p>
+    <button id="aboutBtn" class="link">About Wura Track</button>
+  </div>
+</section>
+
+<div id="app" class="app" hidden>
+  <header>
+    <div class="brand">
+      <svg aria-hidden="true" width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="#F2C94C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10 L11 28 L18 14 L25 28 L32 8"/><path d="M25.5 8 H32 V14.5"/></svg>
+      <span>Wura Track</span>
+    </div>
+    <span class="pill">Guest</span>
+  </header>
+
+  <main>
+    <section id="tab-home" class="tab">
+      <div id="sampleNote" class="note glass" hidden>
+        <span>This is sample data.</span>
+        <button id="clearSample" class="link">Clear it and start your own</button>
+      </div>
+      <div class="hero glass">
+        <p class="muted">You have left</p>
+        <p id="left" class="big">0</p>
+        <p class="muted small">This month: money in minus money out</p>
+      </div>
+      <div class="row">
+        <div class="card glass"><p class="label"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#7DE3A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg>Income</p><p id="inc" class="amt in">0</p></div>
+        <div class="card glass"><p class="label"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#FF9A8F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg>Expenses</p><p id="exp" class="amt out">0</p></div>
+      </div>
+      <div class="next glass">
+        <p class="eyebrow">Next step</p>
+        <p id="insight" class="insight"></p>
+      </div>
+    </section>
+
+    <section id="tab-money" class="tab" hidden>
+      <h2>Money</h2>
+      <div id="list"></div>
+    </section>
+
+    <section id="tab-grow" class="tab" hidden>
+      <h2>Grow</h2>
+      <div class="card glass"><p class="insight">Funding readiness, grants, mentors and the Money Test are coming in the next versions.</p></div>
+    </section>
+
+    <section id="tab-me" class="tab" hidden>
+      <h2>Me</h2>
+      <button id="aboutMe" class="btn glass">About Wura Track</button>
+      <div class="card glass stack">
+        <label for="currency">Currency</label>
+        <select id="currency">
+          <option value="NGN">Nigerian naira (₦)</option>
+          <option value="GHS">Ghanaian cedi (GH₵)</option>
+          <option value="KES">Kenyan shilling (KSh)</option>
+          <option value="ZAR">South African rand (R)</option>
+          <option value="USD">US dollar ($)</option>
+          <option value="GBP">British pound (£)</option>
+          <option value="EUR">Euro (€)</option>
+        </select>
+        <p class="muted small">Your records stay on this device. Accounts and backup arrive in the next version.</p>
+        <button id="wipe" class="btn glass">Delete all my data</button>
+      </div>
+    </section>
+  </main>
+
+  <nav aria-label="Main">
+    <button data-tab="home" aria-current="page"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/></svg><span>Home</span></button>
+    <button data-tab="money"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1"/></svg><span>Money</span></button>
+    <button id="addBtn" class="fab" aria-label="Add income or expense"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#062414" stroke-width="3" stroke-linecap="round"><path d="M14 6v16M6 14h16"/></svg></button>
+    <button data-tab="grow"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-9"/><path d="M12 11c0-4-3-6-7-6 0 4 2 6 7 6"/><path d="M12 13c0-3.5 2.500-5 7-5 0 4-2.500 5-7 5"/></svg><span>Grow</span></button>
+    <button data-tab="me"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.500" r="3.500"/><path d="M5 20c.5-4 3.500-5.500 7-5.500s6.500 1.500 7 5.500"/></svg><span>Me</span></button>
+  </nav>
+</div>
+
+<dialog id="sheet">
+  <form id="entryForm" method="dialog" class="stack">
+    <h2>Add money</h2>
+    <fieldset class="seg">
+      <legend class="sr">Type</legend>
+      <label><input type="radio" name="type" value="income" checked><span>Income</span></label>
+      <label><input type="radio" name="type" value="expense"><span>Expense</span></label>
+    </fieldset>
+    <label for="amount">Amount</label>
+    <input id="amount" name="amount" type="number" inputmode="decimal" min="0" step="any" required placeholder="0">
+    <label for="cat">Category</label>
+    <select id="cat" name="cat"></select>
+    <label for="note">Note (optional)</label>
+    <input id="note" name="note" type="text" maxlength="60">
+    <div class="row">
+      <button type="button" id="cancel" class="btn glass">Cancel</button>
+      <button type="submit" class="btn gold">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="about" class="about">
+  <div class="about-top">
+    <h2>About Wura</h2>
+    <button id="aboutClose" class="del" aria-label="Close">×</button>
+  </div>
+  <details open>
+    <summary>Our story</summary>
+    <div class="body">
+      <p class="hook">Money came in. Where did it go?</p>
+      <p>At the end of the year, I opened my bank statement and found zero naira left. I did not know what budgeting was, and I had never tracked a single payment.</p>
+      <p>Wura Track is the tool I wish I had.</p>
+    </div>
+  </details>
+  <details>
+    <summary>Meet the founder</summary>
+    <div class="body founder">
+      <img src="founder.jpg" alt="Moregrace, founder of Wura Track" width="96" height="96">
+      <div>
+        <p class="fname">Moregrace</p>
+        <p>Founder of Wura Track and Brandaro. Branding strategist and creative director, building businesses that create opportunities across Africa.</p>
+      </div>
+    </div>
+  </details>
+  <details>
+    <summary>Our vision</summary>
+    <div class="body">
+      <p>Every business owner, starting in Nigeria and across Africa, and then the world, knows their money and grows it with confidence.</p>
+    </div>
+  </details>
+  <details>
+    <summary>Our mission</summary>
+    <div class="body">
+      <p>To give business owners a simple way to see what comes in and what goes out, understand what it means, and take the next right step toward saving, investing and funding.</p>
+    </div>
+  </details>
+  <details>
+    <summary>Why "Wura"</summary>
+    <div class="body">
+      <p>Wura means gold in Yoruba. Your income is your gold. Wura Track helps you see it, keep it and grow it.</p>
+    </div>
+  </details>
+</dialog>
+
+<p id="toast" class="toast" role="status" aria-live="polite"></p>
+<script src="app.js"></script>
+</body>
+</html>
