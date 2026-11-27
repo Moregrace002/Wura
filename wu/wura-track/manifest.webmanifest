@@ -1,0 +1,13 @@
+{
+  "name": "Wura Track",
+  "short_name": "Wura",
+  "description": "Know your money. A simple finance tracker for business owners.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#04180e",
+  "theme_color": "#04180e",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
