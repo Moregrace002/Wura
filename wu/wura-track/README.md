@@ -19,3 +19,4 @@ Every time you change a file on GitHub, Vercel redeploys automatically.
 ## Your own logo
 
 `icon.svg` is a simple version of the logo. To use your Canva design, export it as a 512 by 512 PNG, add it to the folder as `icon-512.png`, and list it under `icons` in `manifest.webmanifest`.
+
